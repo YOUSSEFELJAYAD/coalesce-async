@@ -1,0 +1,56 @@
+{
+  "name": "coalesce-async",
+  "version": "1.0.0",
+  "description": "Deduplicate concurrent identical async calls \u2014 HTTP, gRPC, or any async function. Only one in-flight request per key; all callers share the same result.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "prepublishOnly": "npm run build",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "example:01": "tsx examples/01-basic-async.ts",
+    "example:02": "tsx examples/02-http-fetch.ts",
+    "example:03": "tsx examples/03-grpc-client.ts",
+    "example:04": "tsx examples/04-ttl-caching.ts",
+    "example:05": "tsx examples/05-abort-signal.ts",
+    "example:06": "tsx examples/06-database-thundering-herd.ts",
+    "example:07": "tsx examples/07-express-gateway.ts",
+    "example:08": "tsx examples/08-websocket-reconnect.ts",
+    "example:09": "tsx examples/09-concurrency-100-benchmark.ts",
+    "example:10": "tsx examples/10-advanced-features.ts",
+    "example:11": "tsx examples/11-redis-distributed.ts",
+    "example:12": "tsx examples/12-streaming-and-mutation.ts",
+    "examples": "tsx examples/01-basic-async.ts && tsx examples/02-http-fetch.ts && tsx examples/03-grpc-client.ts && tsx examples/04-ttl-caching.ts && tsx examples/05-abort-signal.ts && tsx examples/06-database-thundering-herd.ts && tsx examples/07-express-gateway.ts && tsx examples/08-websocket-reconnect.ts && tsx examples/09-concurrency-100-benchmark.ts && tsx examples/10-advanced-features.ts && tsx examples/11-redis-distributed.ts && tsx examples/12-streaming-and-mutation.ts",
+    "stress": "node --expose-gc --import tsx stress/stress-1m.ts"
+  },
+  "keywords": [
+    "dedup",
+    "coalesce",
+    "request",
+    "cache",
+    "inflight",
+    "grpc",
+    "http",
+    "fetch"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "express": "^4.22.3",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.1"
+  }
+}
